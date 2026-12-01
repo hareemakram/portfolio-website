@@ -123,10 +123,10 @@ section { padding: clamp(100px, 16vh, 180px) var(--pad); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 11px; background: rgba(11,11,10,.4); }
 .project-link {
-  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 20px 24px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 20px 24px;
   border-radius: 999px; background: var(--fg); color: var(--bg); font-weight: 500; overflow: hidden; position: relative;
 }
-.project-link .mono { color: rgba(11,11,10,.55); justify-self: end; text-transform: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.project-link .mono { min-width: 0; max-width: 100%; color: rgba(11,11,10,.55); justify-self: end; text-transform: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .project-link::before { content: ""; position: absolute; inset: 0; background: var(--accent); transform: translateY(101%); transition: transform .6s var(--ease); }
 .project-link:hover::before { transform: none; }
 .project-link > * { position: relative; }
@@ -241,3 +241,7 @@ a:hover .arrow { transform: translate(3px, -3px) rotate(45deg); }
 .footer { flex-wrap: wrap; gap: 12px; }
 .contact p.mono { background: rgba(11,11,10,.55); padding: 6px 12px; border-radius: 999px; color: rgba(236,231,220,.75); }
 .contact-mail { text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+@media (max-width: 600px) {
+  .project-link { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; padding: 16px 22px; border-radius: 22px; }
+  .project-link .mono { grid-column: 1 / -1; grid-row: 2; justify-self: start; font-size: 11px; }
+}
