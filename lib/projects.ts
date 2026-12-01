@@ -1,6 +1,8 @@
 export type Project = {
   slug: string;
+  owner: string;
   repo: string;
+  year: string;
   title: string;
   kicker: string;
   summary: string;
@@ -8,100 +10,225 @@ export type Project = {
   stack: string[];
   stats: { label: string; value: string }[];
   palette: [string, string];
-  shape: number; // drives the 3D orb's form while this project is in view
+  // weights for the orb's four surface modes: blob, neural, faceted, flow
+  shape: [number, number, number, number];
 };
 
-export const GITHUB_USER = "Hareem2024";
+export const GITHUB_ACCOUNTS = ["hareemakram", "Hareem2024"];
+export const MAIN_GITHUB = "hareemakram";
 export const NAME = "Hareem Akram";
+
+export const contact = {
+  email: "H.akramnew@gmail.com",
+  linkedin: "https://www.linkedin.com/in/hareem-akram",
+  linkedinLabel: "linkedin.com/in/hareem-akram",
+  github: "https://github.com/hareemakram",
+  location: "Siegen, Germany",
+  relocate: "Open to relocating to Munich / Aschheim",
+};
+
+export const headline = "Management Reporting · Data & Process Automation · M.Sc. Computer Science";
 
 export const projects: Project[] = [
   {
-    slug: "business-pal",
-    repo: "Capstone-Proj",
-    title: "Business Pal",
-    kicker: "Full-stack AI · Capstone",
+    slug: "pulse",
+    owner: "hareemakram",
+    repo: "ai-reporting-assistant",
+    year: "2026",
+    title: "Pulse",
+    kicker: "AI reporting assistant · Agentic LLM",
     summary:
-      "A growth co-pilot for small businesses. It turns a cafe's or shop's inputs into a prioritized growth plan, a success-likelihood score and nearby competitor intelligence, then keeps watching the market with ARIA, an always-on monitoring loop.",
+      "Ask a question about monthly KPIs in plain English. An LLM agent inspects the schema, writes SQL, runs it under read-only guardrails, and answers with a headline number, a chart and the query it used, so every answer can be checked.",
     highlights: [
-      "ARIA loop: market snapshots, diffed into alerts and a 0–100 health score",
-      "Learns from accept / reject decisions to steer future plan revisions",
-      "Live updates over WebSockets, competitor maps, PDF export",
+      "Agentic tool use with self-correction: failed queries go back to the model to fix",
+      "Layered SQL safety: static validator, read-only connection, SQLite authorizer, row cap",
+      "8-tile KPI dashboard, 6 auto-chosen chart types, streaming progress, offline demo mode",
     ],
-    stack: ["Next.js", "FastAPI", "scikit-learn", "OpenAI", "SQLAlchemy", "Leaflet", "WebSockets"],
+    stack: ["Python", "Claude API", "FastAPI", "SQLite", "Chart.js", "Docker", "pytest"],
     stats: [
+      { label: "Automated tests", value: "74" },
+      { label: "Orders modelled", value: "~60k" },
+      { label: "Agent tools", value: "4" },
+    ],
+    palette: ["#7a5cff", "#c9f3ff"],
+    shape: [0.25, 1, 0, 0],
+  },
+  {
+    slug: "business-pal",
+    owner: "Hareem2024",
+    repo: "Capstone-Proj",
+    year: "2026",
+    title: "BusinessPal",
+    kicker: "B.Sc. thesis · Agentic AI decision support",
+    summary:
+      "A decision-support platform for small businesses. It turns business data into ML predictions, KPI health scores, alerts and prioritized action plans, then keeps watching the market with ARIA, a monitoring loop that learns from which suggestions you accept.",
+    highlights: [
+      "Compared 3 ML models on 150,346 records",
+      "ARIA loop: market snapshots diffed into alerts and a 0–100 health score",
+      "Live WebSocket updates, competitor maps, shareable plans and PDF export",
+    ],
+    stack: ["Python", "FastAPI", "SQLAlchemy", "scikit-learn", "Next.js", "LLMs", "WebSockets"],
+    stats: [
+      { label: "Records", value: "150,346" },
+      { label: "Models compared", value: "3" },
       { label: "Health score", value: "0–100" },
-      { label: "Monitor cycle", value: "24h" },
-      { label: "Live tick", value: "~5s" },
     ],
     palette: ["#ff5b2e", "#ffd2a8"],
-    shape: 0,
+    shape: [1, 0, 0, 0],
   },
   {
-    slug: "job-recommender",
-    repo: "Skill-Based-Job-Recommender",
-    title: "Intelligent Hiring Portal",
-    kicker: "ML · NLP · Platform",
+    slug: "fmcg-dashboard",
+    owner: "hareemakram",
+    repo: "fmcg-month-end-dashboard",
+    year: "2026",
+    title: "Month-End Close",
+    kicker: "Power BI · Financial reporting",
     summary:
-      "Matches a developer's skills against the live job market. Resumes are parsed with transformer NLP, compared to fresh listings with vector embeddings, and turned into skill-gap scores, learning roadmaps and project ideas.",
+      "A month-end financial report for an FMCG business: actuals against rolling forecast and budget, variance explained as volume & mix versus price & discount, forecast accuracy tracking, and drill-downs by product and region.",
     highlights: [
-      "Background workers collect listings from the last 24 hours",
-      "Embedding similarity for match scores and skill gaps",
-      "Time-series forecasting of skill demand, plus an AI mentor chat",
+      "Star schema across Date, Product, Customer, Region and Channel",
+      "Budget-to-actual waterfall and context-aware MoM / QoQ / YoY",
+      "Forecast accuracy (1 − WMAPE), MAPE and bias tracked against a 90% target",
     ],
-    stack: ["Next.js", "FastAPI", "PostgreSQL", "Redis", "Celery", "Transformers", "Docker"],
+    stack: ["Power BI", "DAX", "Power Query (M)", "TMDL / PBIP", "Python"],
     stats: [
-      { label: "Listings window", value: "24h" },
-      { label: "Matching", value: "Embeddings" },
-      { label: "Workers", value: "Celery" },
+      { label: "DAX measures", value: "182" },
+      { label: "Sales lines", value: "174,800" },
+      { label: "Forecast accuracy", value: "91–93%" },
     ],
-    palette: ["#6b5bff", "#b8f2ff"],
-    shape: 1,
+    palette: ["#f2c94c", "#fff6d8"],
+    shape: [0.15, 0, 1, 0],
   },
   {
-    slug: "vision-train",
-    repo: "news-image-classifier",
-    title: "Vision Train",
-    kicker: "Deep learning · Computer vision",
+    slug: "surgical-video",
+    owner: "hareemakram",
+    repo: "surgical-video-enhancement",
+    year: "2026",
+    title: "Clear Sight",
+    kicker: "C++ · Computer vision · Real-time",
     summary:
-      "An end-to-end image pipeline: it scrapes images from news sites, labels them automatically with CLIP, and trains a custom CNN to sort new images into ten news categories.",
+      "Real-time enhancement of laparoscopic and endoscopic video. It removes surgical smoke and glare and lifts local contrast while keeping tissue colour accurate, inside a 30 ms per-frame budget, with every requirement traced to a test.",
     highlights: [
-      "Zero-shot CLIP labelling at 85–90% accuracy",
-      "Four-block CNN, about 27M parameters, with augmentation",
-      "Transfer-learning options with VGG16 and ResNet50",
+      "Tissue-aware dark channel dehazing with temporal smoothing against flicker",
+      "Glare 79% → 0%, heavy-smoke PSNR 15.7 → 25.4 dB",
+      "15 requirements, 32 tests, CI-published traceability matrix",
     ],
-    stack: ["Python", "TensorFlow", "PyTorch", "CLIP", "TensorBoard"],
+    stack: ["C++17", "OpenCV", "CMake", "FFmpeg", "pytest", "GitHub Actions"],
     stats: [
-      { label: "Val. accuracy", value: "75–85%" },
-      { label: "Inference", value: "50–100ms" },
-      { label: "Classes", value: "10" },
+      { label: "720p latency", value: "8.2 ms" },
+      { label: "1080p latency", value: "19.1 ms" },
+      { label: "Colour error ΔE", value: "22 → 5.8" },
     ],
-    palette: ["#00d68f", "#e9ff70"],
-    shape: 2,
+    palette: ["#ff3d6e", "#ffe0e6"],
+    shape: [0.3, 0, 0, 1],
   },
   {
-    slug: "delaypilot",
-    repo: "DelayPilot-Data-Pipeline",
-    title: "DelayPilot",
-    kicker: "Data engineering",
+    slug: "master-data",
+    owner: "hareemakram",
+    repo: "master-data-quality-check",
+    year: "2025",
+    title: "Master Data QC",
+    kicker: "Process automation · Data governance",
     summary:
-      "A flight-delay data pipeline. It ingests historical flight and weather data, cleans and validates it, lands it in Snowflake and produces ML-ready features, with live weather pulled in for real-time predictions.",
+      "Weekly automated quality checks on customer, vendor and material master data. Duplicates, gaps and inconsistent records are flagged, the exception report lands in SharePoint, and every data owner gets only their own issues by email.",
     highlights: [
-      "Modular stages: ingest, clean, store, analyze, engineer",
-      "Raw and ML-ready tables in Snowflake",
-      "Real-time feature prep from the OpenWeatherMap API",
+      "Exact and fuzzy duplicates, per-country formats, referential integrity, IBAN checksums",
+      "Monday 07:00 Power Automate flow with owner emails and a governance summary",
+      "Browser console to upload a workbook and run the checks",
     ],
-    stack: ["Python", "Snowflake", "pandas", "OpenWeatherMap API"],
+    stack: ["Excel Power Query", "Office Scripts", "Power Automate", "SharePoint", "TypeScript"],
     stats: [
-      { label: "Warehouse", value: "Snowflake" },
-      { label: "Stages", value: "6" },
-      { label: "Mode", value: "Batch + live" },
+      { label: "Rules", value: "25" },
+      { label: "Planted defects found", value: "168/168" },
+      { label: "Tests passing", value: "18/18" },
     ],
-    palette: ["#2ec5ff", "#f4f1ea"],
-    shape: 3,
+    palette: ["#00c896", "#dafff1"],
+    shape: [0.2, 0.2, 0.7, 0],
+  },
+  {
+    slug: "etl",
+    owner: "hareemakram",
+    repo: "etl-reporting-pipeline",
+    year: "2024",
+    title: "Reporting ETL",
+    kicker: "Data engineering · PostgreSQL",
+    summary:
+      "Extracts sales data from CSV exports and a REST API, validates every row, and loads clean data into a PostgreSQL star schema that feeds dashboards and BI tools. Bad rows are quarantined with every rule they broke.",
+    highlights: [
+      "Checksum manifest for incremental loads; API retries with backoff and snapshot fallback",
+      "Idempotent upserts in one transaction, advisory lock against overlapping runs",
+      "Run history, per-stage timings and a four-page dashboard UI",
+    ],
+    stack: ["Python", "pandas", "PostgreSQL 16", "FastAPI", "Docker", "GitHub Actions"],
+    stats: [
+      { label: "Validation rules", value: "29" },
+      { label: "Orders", value: "~8.5k" },
+      { label: "Currencies", value: "9" },
+    ],
+    palette: ["#2ec5ff", "#eaf6ff"],
+    shape: [0.3, 0, 0, 0.8],
   },
 ];
 
+export const numbers = [
+  { value: 182, suffix: "", label: "DAX measures in one Power BI model" },
+  { value: 150346, suffix: "", label: "records behind the thesis models" },
+  { value: 8.2, suffix: " ms", label: "per 720p frame, smoke + glare removed" },
+  { value: 140, suffix: "+", label: "automated tests across projects" },
+];
+
+export const experience = [
+  {
+    role: "Software Engineering Intern (Web Development)",
+    org: "Atomcamp Arabia",
+    place: "Islamabad, Pakistan",
+    when: "Jun – Aug 2025",
+    points: [
+      "Shipped features for a learning platform delivering AI programs to thousands of users (TypeScript, React, Node.js, REST APIs).",
+      "Maintained SQL forum databases with validation and integrity checks for consistent user and course master data.",
+      "Wrote SQL extracts for regular reporting on platform usage, administered roles and permissions, and automated recurring workflows.",
+    ],
+  },
+];
+
+export const education = [
+  {
+    title: "M.Sc. Computer Science",
+    detail: "Complex Intelligent Software Systems",
+    org: "Universität Siegen, Germany",
+    when: "Oct 2026 – 2028",
+  },
+  {
+    title: "B.Sc. Applied Informatics",
+    detail: "First-Class Honors · CGPA 9.0/10 · German grade 1.5",
+    org: "Vitebsk State University, Belarus",
+    when: "2023 – 2026",
+  },
+];
+
+export const certifications = [
+  "OCI 2025 Certified Generative AI Professional (Oracle)",
+  "OCI 2025 Certified AI Foundations Associate (Oracle)",
+  "Python for Data Science, AI & Development (IBM)",
+  "Data Analytics Bootcamp (Atomcamp)",
+  "SAP S/4HANA Fundamentals (in progress, 2026)",
+];
+
+export const languages = [
+  { name: "English", level: "Fluent · C1" },
+  { name: "Urdu", level: "Native" },
+  { name: "German", level: "A1 · learning" },
+];
+
+export const skillGroups = [
+  { name: "Reporting & BI", items: ["Power BI", "DAX", "Power Query", "Excel", "KPI dashboards", "Tableau"] },
+  { name: "Automation & AI", items: ["Power Automate", "VBA", "Python", "LLMs", "AI agents", "LangChain"] },
+  { name: "Data & ETL", items: ["SQL", "PostgreSQL", "ETL", "Data quality", "Master data", "Governance"] },
+  { name: "Engineering", items: ["TypeScript", "React", "Node.js", "FastAPI", "Docker", "C++ / OpenCV"] },
+  { name: "Enterprise", items: ["SAP S/4HANA", "SharePoint", "Microsoft 365", "Agile / Scrum"] },
+];
+
 export const skills = [
-  "Python", "Machine Learning", "Data Pipelines", "Next.js", "React", "FastAPI",
-  "TensorFlow", "PyTorch", "Snowflake", "PostgreSQL", "Redis", "Docker", "LLMs", "NLP",
+  "Power BI", "DAX", "SQL", "Python", "Power Automate", "AI Agents", "ETL", "PostgreSQL",
+  "FastAPI", "React", "SAP S/4HANA", "Data Quality", "LLMs", "OpenCV",
 ];

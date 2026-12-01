@@ -75,8 +75,38 @@ export default function Experience({ children }: { children: React.ReactNode }) 
       cursor.current?.classList.toggle("is-hover", !!hover);
     };
     window.addEventListener("pointermove", onMove);
+    // depth: parallax layers and 3D tilt panels
+    const layers = Array.from(document.querySelectorAll<HTMLElement>("[data-speed]"));
+    const tilts = Array.from(document.querySelectorAll<HTMLElement>(".tilt"));
+    const onTilt = (e: PointerEvent) => {
+      const el = e.currentTarget as HTMLElement;
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
+      el.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+      el.style.setProperty("--mx", `${((x + 0.5) * 100).toFixed(1)}%`);
+      el.style.setProperty("--my", `${((y + 0.5) * 100).toFixed(1)}%`);
+    };
+    const offTilt = (e: PointerEvent) => {
+      const el = e.currentTarget as HTMLElement;
+      el.style.setProperty("--rx", "0deg");
+      el.style.setProperty("--ry", "0deg");
+    };
+    if (!reduce)
+      tilts.forEach((el) => {
+        el.addEventListener("pointermove", onTilt);
+        el.addEventListener("pointerleave", offTilt);
+      });
+
     let craf = 0;
     const cursorLoop = () => {
+      if (!reduce)
+        for (const el of layers) {
+          const r = el.parentElement!.getBoundingClientRect();
+          const off = r.top + r.height / 2 - window.innerHeight / 2;
+          el.style.transform = `translate3d(0, ${(off * Number(el.dataset.speed)).toFixed(1)}px, 0)`;
+        }
       cx += (tx - cx) * 0.18;
       cy += (ty - cy) * 0.18;
       if (cursor.current) cursor.current.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
@@ -123,6 +153,10 @@ export default function Experience({ children }: { children: React.ReactNode }) 
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("click", onClick);
+      tilts.forEach((el) => {
+        el.removeEventListener("pointermove", onTilt);
+        el.removeEventListener("pointerleave", offTilt);
+      });
       sectionObs.disconnect();
       projectObs.disconnect();
       revealObs.disconnect();
