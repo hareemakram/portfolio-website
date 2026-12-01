@@ -83,8 +83,8 @@ export default function Experience({ children }: { children: React.ReactNode }) 
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - 0.5;
       const y = (e.clientY - r.top) / r.height - 0.5;
-      el.style.setProperty("--rx", `${(-y * 8).toFixed(2)}deg`);
-      el.style.setProperty("--ry", `${(x * 10).toFixed(2)}deg`);
+      el.style.setProperty("--rx", `${(-y * 3).toFixed(2)}deg`);
+      el.style.setProperty("--ry", `${(x * 4).toFixed(2)}deg`);
       el.style.setProperty("--mx", `${((x + 0.5) * 100).toFixed(1)}%`);
       el.style.setProperty("--my", `${((y + 0.5) * 100).toFixed(1)}%`);
     };

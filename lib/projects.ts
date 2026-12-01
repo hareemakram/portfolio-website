@@ -24,7 +24,7 @@ export const contact = {
   linkedinLabel: "linkedin.com/in/hareem-akram",
   github: "https://github.com/hareemakram",
   location: "Siegen, Germany",
-  relocate: "Open to relocating to Munich / Aschheim",
+  relocate: "Open to relocation",
 };
 
 export const headline = "Management Reporting · Data & Process Automation · M.Sc. Computer Science";

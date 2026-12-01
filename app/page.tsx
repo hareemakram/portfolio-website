@@ -110,7 +110,6 @@ export default async function Home() {
               data-project={i}
               style={{ ["--accent" as string]: p.palette[0], ["--accent2" as string]: p.palette[1] }}
             >
-              <span className="ghost-num" data-speed="0.25" aria-hidden>{pad(i + 1)}</span>
               <div className="project-meta mono reveal">
                 <span className="project-index">{pad(i + 1)} / {pad(projects.length)}</span>
                 <span className="dim">{p.year}</span>

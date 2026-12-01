@@ -57,7 +57,7 @@ varying vec3 vPos;
 ${noise}
 
 float field(vec3 p){
-  float t = uTime * 0.25;
+  float t = uTime * 0.12;
   float blob   = snoise(p * 1.1 + t) * 0.32;
   float neural = (1.0 - abs(snoise(p * 2.0 + t * 1.4))) * 0.3 - 0.1;
   float facet  = floor(snoise(p * 1.4 + t * 0.6) * 5.0) / 5.0 * 0.34;
@@ -68,7 +68,7 @@ float field(vec3 p){
 void main(){
   vec3 p = position;
   vec3 n = normalize(position);
-  float d = field(n + vec3(uMouse * 0.15, 0.0)) * (1.0 + uVelocity * 1.5);
+  float d = field(n + vec3(uMouse * 0.15, 0.0)) * (1.0 + uVelocity * 0.4);
   vec3 displaced = p + n * d;
 
   // recompute normal with neighbours
@@ -77,8 +77,8 @@ void main(){
   float e = 0.01;
   vec3 n1 = normalize(n + tangent * e);
   vec3 n2 = normalize(n + bitangent * e);
-  vec3 p1 = n1 * length(p) + n1 * field(n1 + vec3(uMouse * 0.15, 0.0)) * (1.0 + uVelocity * 1.5);
-  vec3 p2 = n2 * length(p) + n2 * field(n2 + vec3(uMouse * 0.15, 0.0)) * (1.0 + uVelocity * 1.5);
+  vec3 p1 = n1 * length(p) + n1 * field(n1 + vec3(uMouse * 0.15, 0.0)) * (1.0 + uVelocity * 0.4);
+  vec3 p2 = n2 * length(p) + n2 * field(n2 + vec3(uMouse * 0.15, 0.0)) * (1.0 + uVelocity * 0.4);
   vec3 nn = normalize(cross(p1 - displaced, p2 - displaced));
   if (dot(nn, n) < 0.0) nn = -nn;
 
@@ -114,11 +114,11 @@ void main(){
   float band = smoothstep(-0.2, 0.35, vDisp);
   vec3 base = mix(uColorA, uColorB, band);
   vec3 col = base * (0.25 + 0.75 * diff);
-  col += iridescence(fres * 0.8 + vDisp * 1.5 + uTime * 0.05) * fres * 0.55;
+  col += iridescence(fres * 0.8 + vDisp * 1.5 + uTime * 0.05) * fres * 0.3;
   col += spec * 0.6;
   // fine contour lines, a nod to topographic data plots
   float lines = smoothstep(0.92, 1.0, abs(sin(vPos.y * 38.0 + vDisp * 30.0)));
-  col += lines * 0.06 * uColorB;
+  
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -151,39 +151,3 @@ void main(){
 }
 `;
 
-// Data rings: points travelling along tilted orbits around the orb
-export const ringVertex = /* glsl */ `
-uniform float uTime;
-uniform float uPixelRatio;
-uniform float uSpeed;
-attribute float aAngle;
-attribute float aRadius;
-attribute float aRing;
-attribute float aSize;
-varying float vAlpha;
-mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,-s,0.,s,c);}
-mat3 rotZ(float a){float c=cos(a),s=sin(a);return mat3(c,-s,0.,s,c,0.,0.,0.,1.);}
-void main(){
-  float dir = mod(aRing, 2.0) < 1.0 ? 1.0 : -1.0;
-  float a = aAngle + uTime * (0.12 + aRing * 0.05) * dir * uSpeed;
-  vec3 p = vec3(cos(a) * aRadius, 0.0, sin(a) * aRadius);
-  p.y += sin(a * 3.0 + aRing) * 0.04;
-  p = rotZ(0.35 + aRing * 0.5) * rotX(1.1 + aRing * 0.7) * p;
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
-  gl_Position = projectionMatrix * mv;
-  gl_PointSize = aSize * 18.0 * uPixelRatio / -mv.z;
-  // brighter heads travelling round each ring
-  float head = pow(fract(aAngle / 6.28318 * 3.0 - uTime * 0.08), 6.0);
-  vAlpha = 0.25 + head * 1.5;
-}
-`;
-
-export const ringFragment = /* glsl */ `
-uniform vec3 uColor;
-varying float vAlpha;
-void main(){
-  float d = length(gl_PointCoord - 0.5);
-  float a = smoothstep(0.5, 0.05, d);
-  gl_FragColor = vec4(uColor * (1.0 + vAlpha), a * vAlpha);
-}
-`;
