@@ -8,7 +8,7 @@ import {
 import { getRepos } from "@/lib/github";
 
 const about =
-  "I turn messy business data into reporting people trust and automation that saves them hours. Power BI models and month-end dashboards, data-quality checks that run themselves, ETL pipelines, and AI agents that answer KPI questions with the SQL to prove it.";
+  "I'm a software engineer drawn to the part of a business everything depends on: its data. I build the tools that make it useful, from web platforms and ETL pipelines to self-running data-quality checks, Power BI models and AI agents that answer questions with the SQL to prove it.";
 
 function fmtDate(iso?: string) {
   if (!iso) return "";
@@ -39,7 +39,7 @@ export default async function Home() {
         {/* HERO */}
         <section id="top" className="hero" data-section="hero">
           <p className="mono hero-tag reveal">
-            <span className="dot" /> M.Sc. CS @ Universität Siegen · open to working-student roles
+            <span className="dot" /> Software Engineer · M.Sc. CS @ Universität Siegen
           </p>
           <h1 className="hero-title">
             <span className="line"><span>Hareem</span></span>
@@ -47,8 +47,8 @@ export default async function Home() {
           </h1>
           <div className="hero-foot">
             <p className="hero-lede reveal">
-              Reporting, data &amp; process automation. I build the dashboards, pipelines and AI
-              agents that turn raw numbers into <em>decisions</em>.
+              I build tools that turn business data into reporting, automation and AI
+              people can <em>actually use</em>.
             </p>
             <p className="mono dim hero-role reveal">{headline}</p>
             <a href="#work" className="mono scroll-cue">Scroll ↓</a>

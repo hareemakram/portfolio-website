@@ -27,7 +27,7 @@ export const contact = {
   relocate: "Open to relocation",
 };
 
-export const headline = "Management Reporting · Data & Process Automation · M.Sc. Computer Science";
+export const headline = "Siegen, Germany · open to working-student roles";
 
 export const projects: Project[] = [
   {
@@ -221,14 +221,14 @@ export const languages = [
 ];
 
 export const skillGroups = [
+  { name: "Engineering", items: ["Python", "TypeScript", "React", "Node.js", "FastAPI", "Docker", "C++ / OpenCV"] },
   { name: "Reporting & BI", items: ["Power BI", "DAX", "Power Query", "Excel", "KPI dashboards", "Tableau"] },
   { name: "Automation & AI", items: ["Power Automate", "VBA", "Python", "LLMs", "AI agents", "LangChain"] },
   { name: "Data & ETL", items: ["SQL", "PostgreSQL", "ETL", "Data quality", "Master data", "Governance"] },
-  { name: "Engineering", items: ["TypeScript", "React", "Node.js", "FastAPI", "Docker", "C++ / OpenCV"] },
   { name: "Enterprise", items: ["SAP S/4HANA", "SharePoint", "Microsoft 365", "Agile / Scrum"] },
 ];
 
 export const skills = [
-  "Power BI", "DAX", "SQL", "Python", "Power Automate", "AI Agents", "ETL", "PostgreSQL",
-  "FastAPI", "React", "SAP S/4HANA", "Data Quality", "LLMs", "OpenCV",
+  "Python", "TypeScript", "React", "FastAPI", "SQL", "PostgreSQL", "Docker",
+  "Power BI", "Power Automate", "AI Agents", "LLMs", "ETL", "OpenCV", "SAP S/4HANA",
 ];

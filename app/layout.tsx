@@ -7,9 +7,9 @@ const sans = Inter_Tight({ subsets: ["latin"], variable: "--f-sans" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--f-mono" });
 
 export const metadata: Metadata = {
-  title: "Hareem Akram · Data & ML Engineer",
+  title: "Hareem Akram · Software Engineer",
   description:
-    "Portfolio of Hareem Akram: data pipelines, machine learning and full-stack AI products.",
+    "Hareem Akram, software engineer. I build tools that turn business data into reporting, automation and AI people can actually use.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
