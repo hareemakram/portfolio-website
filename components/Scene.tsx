@@ -70,9 +70,21 @@ function Core() {
     const wide = viewport.aspect > 1;
     let scale = wide ? 0.95 : 0.6;
     switch (store.section) {
-      case "hero":
-        target.set(wide ? viewport.width * 0.2 : 0, wide ? 0 : 0.55, 0);
+      case "hero": {
+        const slot = store.heroSlot;
+        if (wide || slot.bottom <= slot.top) {
+          target.set(wide ? viewport.width * 0.2 : 0, wide ? 0 : 0.55, 0);
+          break;
+        }
+        // fit the orb into the gap between navbar and tag line, and scroll it with the hero
+        const h = window.innerHeight;
+        const perPx = viewport.height / h;
+        const gap = Math.max(slot.bottom - slot.top - 32, 40);
+        const center = (slot.top + slot.bottom) / 2 - store.scrollY;
+        scale = Math.min(0.6, (gap * perPx) / 2 / 1.35);
+        target.set(0, (h / 2 - center) * perPx, 0);
         break;
+      }
       case "about":
         target.set(wide ? -viewport.width * 0.28 : 0, 0, -2);
         break;

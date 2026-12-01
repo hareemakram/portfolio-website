@@ -45,12 +45,27 @@ export default function Experience({ children }: { children: React.ReactNode }) 
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       store.scroll = max > 0 ? window.scrollY / max : 0;
+      store.scrollY = window.scrollY;
       if (progress.current) progress.current.style.transform = `scaleX(${store.scroll})`;
     };
     lenis?.on("scroll", (l: Lenis) => {
       store.velocity = l.velocity;
     });
     window.addEventListener("scroll", onScroll, { passive: true });
+
+    // measure where the mobile hero orb may sit (offsetTop ignores reveal transforms)
+    const measure = () => {
+      const nav = document.querySelector<HTMLElement>(".nav");
+      const tag = document.querySelector<HTMLElement>(".hero-tag");
+      if (!nav || !tag) return;
+      let y = 0;
+      for (let el: HTMLElement | null = tag; el; el = el.offsetParent as HTMLElement | null) y += el.offsetTop;
+      store.heroSlot.top = nav.offsetHeight;
+      store.heroSlot.bottom = y;
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure);
     onScroll();
 
     // anchor links go through Lenis
@@ -151,6 +166,7 @@ export default function Experience({ children }: { children: React.ReactNode }) 
       cancelAnimationFrame(craf);
       lenis?.destroy();
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("click", onClick);
       tilts.forEach((el) => {
