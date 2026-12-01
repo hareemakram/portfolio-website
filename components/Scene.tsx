@@ -71,17 +71,17 @@ function Core() {
     let scale = wide ? 0.95 : 0.6;
     switch (store.section) {
       case "hero":
-        target.set(wide ? viewport.width * 0.2 : 0, wide ? 0 : 1.2, 0);
+        target.set(wide ? viewport.width * 0.2 : 0, wide ? 0 : 0.55, 0);
         break;
       case "about":
         target.set(wide ? -viewport.width * 0.28 : 0, 0, -2);
         break;
       case "work":
-        target.set(wide ? viewport.width * 0.24 : 0, wide ? 0 : 1.6, -0.3);
+        target.set(wide ? viewport.width * 0.24 : 0, wide ? 0 : 0.85, -0.3);
         scale = wide ? 0.8 : 0.5;
         break;
       case "journey":
-        target.set(wide ? viewport.width * 0.42 : 0, wide ? -0.4 : 2, -3.5);
+        target.set(wide ? viewport.width * 0.42 : 0, wide ? -0.4 : 1.3, -3.5);
         scale = wide ? 0.9 : 0.6;
         break;
       default:
