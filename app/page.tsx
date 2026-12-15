@@ -1,9 +1,8 @@
 import Experience from "@/components/Experience";
 import Clock from "@/components/Clock";
-import Counter from "@/components/Counter";
 import {
   MAIN_GITHUB, certifications, contact, education, experience, headline, languages,
-  numbers, projects, skillGroups, skills,
+  projects, skillGroups, skills,
 } from "@/lib/projects";
 import { getRepos } from "@/lib/github";
 
@@ -84,16 +83,6 @@ export default async function Home() {
               </div>
             ))}
           </div>
-        </section>
-
-        {/* NUMBERS */}
-        <section className="numbers" data-section="about">
-          {numbers.map((n, i) => (
-            <div key={n.label} className="number reveal" style={{ ["--d" as string]: `${i * 100}ms` }}>
-              <Counter value={n.value} suffix={n.suffix} />
-              <p className="dim">{n.label}</p>
-            </div>
-          ))}
         </section>
 
         {/* WORK */}

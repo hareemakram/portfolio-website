@@ -27,9 +27,55 @@ export const contact = {
   relocate: "Open to relocation",
 };
 
-export const headline = "Siegen, Germany · open to working-student roles";
+export const headline = "Siegen, Germany · open to working-student roles · 20 h/week";
 
 export const projects: Project[] = [
+  {
+    slug: "business-pal",
+    owner: "Hareem2024",
+    repo: "Capstone-Proj",
+    year: "2026",
+    title: "BusinessPal",
+    kicker: "B.Sc. thesis · Full stack AI decision support",
+    summary:
+      "A decision-support platform for small businesses. It turns business data into ML predictions, KPI health scores, alerts and prioritized action plans, then keeps watching the market with ARIA, a monitoring loop that learns from which suggestions you accept.",
+    highlights: [
+      "Next.js and FastAPI web app with JWT login, analytics dashboards, competitor maps and PDF export",
+      "Gradient boosting beat 2 other models on 150,346 Yelp business records (ROC AUC 0.706)",
+      "ARIA agent loop: market snapshots, live WebSocket alerts, a 0–100 health score and replans, with fallbacks for every service",
+    ],
+    stack: ["Python", "FastAPI", "SQLAlchemy", "scikit-learn", "OpenAI API", "Next.js", "WebSockets"],
+    stats: [
+      { label: "Records", value: "150,346" },
+      { label: "Best ROC AUC", value: "0.706" },
+      { label: "Health score", value: "0–100" },
+    ],
+    palette: ["#ff5b2e", "#ffd2a8"],
+    shape: [1, 0, 0, 0],
+  },
+  {
+    slug: "shiptrack",
+    owner: "hareemakram",
+    repo: "shiptrack",
+    year: "2026",
+    title: "ShipTrack",
+    kicker: "Full stack · Order and shipment tracking",
+    summary:
+      "An order and shipment tracking app. Customers create parcels and follow them on a public tracking page, operators record scans as parcels move through hubs, and a dashboard shows volume, on time rate per carrier and shipments running late.",
+    highlights: [
+      "Async FastAPI REST API with JWT auth, customer, operator and admin roles, and a shipment state machine",
+      "Redis read through cache invalidated on every write; Celery jobs for notifications and late parcel flags",
+      "Open loop load test: p95 latency 65.8 ms → 8.4 ms at 100 requests/s with the cache, 0 errors",
+    ],
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Redis", "Celery", "Alembic", "Docker", "GitHub Actions"],
+    stats: [
+      { label: "p95 latency", value: "65.8 → 8.4 ms" },
+      { label: "Test coverage", value: "95%" },
+      { label: "Tests", value: "34" },
+    ],
+    palette: ["#3ddc84", "#e3ffef"],
+    shape: [0.2, 0.3, 0.6, 0.4],
+  },
   {
     slug: "pulse",
     owner: "hareemakram",
@@ -54,27 +100,27 @@ export const projects: Project[] = [
     shape: [0.25, 1, 0, 0],
   },
   {
-    slug: "business-pal",
-    owner: "Hareem2024",
-    repo: "Capstone-Proj",
+    slug: "etl",
+    owner: "hareemakram",
+    repo: "etl-reporting-pipeline",
     year: "2026",
-    title: "BusinessPal",
-    kicker: "B.Sc. thesis · Agentic AI decision support",
+    title: "Reporting ETL",
+    kicker: "Data engineering · PostgreSQL",
     summary:
-      "A decision-support platform for small businesses. It turns business data into ML predictions, KPI health scores, alerts and prioritized action plans, then keeps watching the market with ARIA, a monitoring loop that learns from which suggestions you accept.",
+      "Extracts sales data from CSV exports and a REST API, validates every row, and loads clean data into a PostgreSQL star schema that feeds dashboards and BI tools. Bad rows are quarantined with every rule they broke.",
     highlights: [
-      "Compared 3 ML models on 150,346 records",
-      "ARIA loop: market snapshots diffed into alerts and a 0–100 health score",
-      "Live WebSocket updates, competitor maps, shareable plans and PDF export",
+      "Checksum manifest for incremental loads; API retries with backoff and snapshot fallback",
+      "Idempotent upserts in one transaction, advisory lock against overlapping runs",
+      "Run history, per-stage timings and a four-page dashboard UI",
     ],
-    stack: ["Python", "FastAPI", "SQLAlchemy", "scikit-learn", "Next.js", "LLMs", "WebSockets"],
+    stack: ["Python", "pandas", "PostgreSQL 16", "FastAPI", "Docker", "GitHub Actions"],
     stats: [
-      { label: "Records", value: "150,346" },
-      { label: "Models compared", value: "3" },
-      { label: "Health score", value: "0–100" },
+      { label: "Validation rules", value: "29" },
+      { label: "Orders", value: "~8.5k" },
+      { label: "Currencies", value: "9" },
     ],
-    palette: ["#ff5b2e", "#ffd2a8"],
-    shape: [1, 0, 0, 0],
+    palette: ["#2ec5ff", "#eaf6ff"],
+    shape: [0.3, 0, 0, 0.8],
   },
   {
     slug: "fmcg-dashboard",
@@ -126,7 +172,7 @@ export const projects: Project[] = [
     slug: "master-data",
     owner: "hareemakram",
     repo: "master-data-quality-check",
-    year: "2025",
+    year: "2026",
     title: "Master Data QC",
     kicker: "Process automation · Data governance",
     summary:
@@ -145,36 +191,6 @@ export const projects: Project[] = [
     palette: ["#00c896", "#dafff1"],
     shape: [0.2, 0.2, 0.7, 0],
   },
-  {
-    slug: "etl",
-    owner: "hareemakram",
-    repo: "etl-reporting-pipeline",
-    year: "2024",
-    title: "Reporting ETL",
-    kicker: "Data engineering · PostgreSQL",
-    summary:
-      "Extracts sales data from CSV exports and a REST API, validates every row, and loads clean data into a PostgreSQL star schema that feeds dashboards and BI tools. Bad rows are quarantined with every rule they broke.",
-    highlights: [
-      "Checksum manifest for incremental loads; API retries with backoff and snapshot fallback",
-      "Idempotent upserts in one transaction, advisory lock against overlapping runs",
-      "Run history, per-stage timings and a four-page dashboard UI",
-    ],
-    stack: ["Python", "pandas", "PostgreSQL 16", "FastAPI", "Docker", "GitHub Actions"],
-    stats: [
-      { label: "Validation rules", value: "29" },
-      { label: "Orders", value: "~8.5k" },
-      { label: "Currencies", value: "9" },
-    ],
-    palette: ["#2ec5ff", "#eaf6ff"],
-    shape: [0.3, 0, 0, 0.8],
-  },
-];
-
-export const numbers = [
-  { value: 182, suffix: "", label: "DAX measures in one Power BI model" },
-  { value: 150346, suffix: "", label: "records behind the thesis models" },
-  { value: 8.2, suffix: " ms", label: "per 720p frame, smoke + glare removed" },
-  { value: 140, suffix: "+", label: "automated tests across projects" },
 ];
 
 export const experience = [
@@ -184,9 +200,9 @@ export const experience = [
     place: "Islamabad, Pakistan",
     when: "Jun – Aug 2025",
     points: [
-      "Shipped features for a learning platform delivering AI programs to thousands of users (TypeScript, React, Node.js, REST APIs).",
-      "Maintained SQL forum databases with validation and integrity checks for consistent user and course master data.",
-      "Wrote SQL extracts for regular reporting on platform usage, administered roles and permissions, and automated recurring workflows.",
+      "Developed and deployed React and TypeScript features with Node.js REST APIs for a platform of 2,000+ trainees.",
+      "Added validation and integrity checks to the SQL forum database and wrote SQL extracts for usage reports.",
+      "Wrote the documentation for an Enterprise AI executive course run with KSBL, and automated cloud workflows.",
     ],
   },
 ];
@@ -200,7 +216,7 @@ export const education = [
   },
   {
     title: "B.Sc. Applied Informatics",
-    detail: "First-Class Honors · CGPA 9.0/10 · German grade 1.5",
+    detail: "With distinction · grade 1.5 (German scale)",
     org: "Vitebsk State University, Belarus",
     when: "2023 – 2026",
   },
@@ -221,7 +237,7 @@ export const languages = [
 ];
 
 export const skillGroups = [
-  { name: "Engineering", items: ["Python", "TypeScript", "React", "Node.js", "FastAPI", "Docker", "C++ / OpenCV"] },
+  { name: "Engineering", items: ["Python", "TypeScript", "React", "Next.js", "FastAPI", "Redis", "Celery", "Docker", "C++ / OpenCV"] },
   { name: "Reporting & BI", items: ["Power BI", "DAX", "Power Query", "Excel", "KPI dashboards", "Tableau"] },
   { name: "Automation & AI", items: ["Power Automate", "VBA", "Python", "LLMs", "AI agents", "LangChain"] },
   { name: "Data & ETL", items: ["SQL", "PostgreSQL", "ETL", "Data quality", "Master data", "Governance"] },
@@ -229,6 +245,6 @@ export const skillGroups = [
 ];
 
 export const skills = [
-  "Python", "TypeScript", "React", "FastAPI", "SQL", "PostgreSQL", "Docker",
+  "Python", "TypeScript", "React", "FastAPI", "SQL", "PostgreSQL", "Redis", "Docker",
   "Power BI", "Power Automate", "AI Agents", "LLMs", "ETL", "OpenCV", "SAP S/4HANA",
 ];
